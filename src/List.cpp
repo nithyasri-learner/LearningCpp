@@ -35,11 +35,15 @@ void List::add_item(){
 
 void List::delete_item(){
     cout << "\n************Delete Item****************\n";
+    cout << "Enter index of item to delete : \n" << endl;
     if(item_list.size()){
         for(int i = 0; i<int(item_list.size()); i++)
         {
             cout << i << " : " << item_list[i] << endl;
         }
+        int idx;
+        cin >> idx;
+        item_list.erase(item_list.begin() + idx);
     }
     else{
         cout << "no items in the list" << endl;
@@ -53,7 +57,7 @@ void List::print_list()
     if(item_list.size() != 0)
     {
         for(int l_idx = 0; l_idx < int(item_list.size()); l_idx++){
-            cout << " * " << item_list[l_idx] << "\n";
+            cout << l_idx <<" - " << item_list[l_idx] << "\n";
         }
     }
     else
